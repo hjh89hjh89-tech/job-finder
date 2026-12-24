@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나에게 맞는 물류 직무 찾기</title>
+<style>
+:root{--navy:#14213D;--or:#F28C28;--bg:#F4F6FA;--tx:#1F2937;--mute:#6B7280;--line:#E5E7EB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 22px}
+.hero small{color:var(--or);font-weight:700;letter-spacing:.02em}
+.hero h1{margin:6px 0 10px;font-size:26px;line-height:1.3}
+.hero p{margin:0;color:#CBD5E1;font-size:15px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:20px;margin-top:14px;box-shadow:0 1px 4px rgba(20,33,61,.06)}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.jobs div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.jobs span{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:2px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit}
+.btn.pri{background:var(--or);color:#fff}
+.btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.note{color:var(--mute);font-size:12.5px;text-align:center;margin-top:14px;line-height:1.5}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);font-weight:600}
+.bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:8px;transition:width .25s}
+.q{font-size:21px;font-weight:700;line-height:1.45;margin:18px 2px 6px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 16px;margin-top:10px;font-size:16px;line-height:1.45;color:var(--tx);cursor:pointer;font-family:inherit}
+.opt:active,.opt:hover{border-color:var(--or);background:#FFF7EF}
+.back{background:none;border:0;color:var(--mute);font-size:14px;margin-top:16px;cursor:pointer;font-family:inherit}
+.res-top{background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
+.res-top small{color:var(--or);font-weight:700}
+.res-top h2{margin:6px 0 6px;font-size:28px}
+.res-top p{margin:0;color:#CBD5E1;font-size:15px;line-height:1.6}
+h3{font-size:16px;margin:0 0 10px;color:var(--navy)}
+ul{margin:0;padding-left:20px;line-height:1.75;font-size:15px}
+.day{font-size:15px;line-height:1.7;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#FFF1E3;color:#B45309;border-radius:20px;padding:5px 11px;font-size:13.5px;font-weight:600}
+.score{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.score .b{height:10px;background:var(--line);border-radius:10px;overflow:hidden}
+.score .b i{display:block;height:100%;background:#94A3B8;border-radius:10px}
+.score.top .b i{background:var(--or)}
+.score.top{font-weight:700}
+.score em{font-style:normal;color:var(--mute);font-size:13px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--tx)}
+.chips button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const JOBS={
+ fw:{n:'포워더',e:'국제물류 주선',one:'화주를 대신해 수출입 한 건의 길을 처음부터 끝까지 짜고 챙기는 사람',
+  dos:['화주 의뢰 접수와 운임 견적','선사에 배 자리 예약(부킹), B/L 등 선적 서류 처리','운송사 · 관세사와 일정 맞추고 화물 위치 추적'],
+  day:'아침에 밤사이 온 해외 메일을 확인하고, 오전에는 견적과 부킹, 오후에는 서류 마감과 운송 일정을 맞춥니다. 일정이 바뀌면 화주에게 먼저 알립니다.',
+  fit:['꼼꼼한 일정 관리','동시에 여러 일 처리','영어 메일'],
+  study:['물류관리사','국제무역사','무역영어'],
+  lec:'포워딩 실무 체험 6단계가 바로 포워더의 하루입니다'},
+ tr:{n:'운송사 영업 · 배차',e:'컨테이너 육상운송',one:'항구와 공장 사이 컨테이너 트럭 운송을 맡아 거래처를 만들고 차를 움직이는 사람',
+  dos:['거래처 영업과 운임 견적(안전운임 기준)','오더 접수와 기사님 배차','반입 · 반출 문제, 대기 같은 현장 상황 대응'],
+  day:'아침 배차를 확인하고 기사님들과 통화하며 하루를 시작합니다. 낮에는 거래처를 만나거나 견적을 내고, 오후에는 다음 날 오더를 정리합니다.',
+  fit:['전화와 사람 만나는 일','빠른 판단','현장 감각'],
+  study:['물류관리사','안전운임 제도 이해'],
+  lec:'1일차 배차 체험과 과적 기준이 이 일의 기본입니다'},
+ ln:{n:'선사 영업 · CS',e:'해운회사',one:'배의 자리(스페이스)를 팔고, 예약부터 도착까지 화물을 관리하는 사람',
+  dos:['포워더 · 화주 대상 운임과 스페이스 영업','부킹 확정, 스케줄 · 마감 안내','도착 통지, D/O 발행 등 수입 화물 관리'],
+  day:'항로별 예약 현황을 보고 자리를 배분합니다. 해외 지사와 영어로 메일 · 화상회의를 하고, 스케줄이 바뀌면 고객에게 공지합니다.',
+  fit:['영어 사용','큰 그림과 조율','숫자 감각'],
+  study:['무역영어','국제무역사','해운 실무'],
+  lec:'포워딩 실습의 부킹 컨펌과 수입 D/O가 선사 쪽 일입니다'},
+ tm:{n:'터미널 운영',e:'컨테이너 부두',one:'부두에서 배에 컨테이너를 싣고 내리는 작업을 계획하고 관리하는 사람',
+  dos:['배가 댈 자리(선석)와 작업 순서 계획','야드 컨테이너 배치와 장비 운영 관리','반출입 차량 · 게이트 관리'],
+  day:'배가 들어오는 시간에 맞춰 작업 계획을 세우고, 현장 장비와 인원을 배치합니다. 부두는 밤에도 돌아가서 교대 근무가 있을 수 있습니다.',
+  fit:['현장과 큰 장비','시스템 · 효율 개선','책임감'],
+  study:['물류관리사','보세사'],
+  lec:'1일차 북항 · 신항 지도와 터미널 장비 장면입니다'},
+ cs:{n:'관세사 사무소 · 통관',e:'수출입 신고',one:'수출입 물건이 법과 규정에 맞게 들어오고 나가도록 신고하는 사람',
+  dos:['수출입 신고서 작성과 제출','품목분류(HS 코드), 수입요건 확인','세관 검사 대응, 필증 발급 안내'],
+  day:'오전에 들어온 서류(인보이스, 패킹리스트)를 검토해 신고서를 씁니다. 세관에서 연락이 오면 추가 서류를 내고, 수리되면 화주에게 필증을 보냅니다.',
+  fit:['꼼꼼한 서류 검토','법 · 규정 공부','차분한 집중'],
+  study:['관세사','원산지관리사','보세사'],
+  lec:'수입통관 강의의 신고서와 필증 읽기가 이 일입니다'},
+ co:{n:'콘솔사',e:'LCL 혼재 전문 포워더',one:'여러 화주의 작은 화물을 모아 한 컨테이너로 보내는 LCL 전문 포워더',
+  dos:['LCL 견적과 정해진 혼재 스케줄 운영','CFS에 화물을 모으고 컨테이너 적입 계획','해외 파트너 콘솔사와 서류 · 정산'],
+  day:'혼재 스케줄에 맞춰 화물 반입을 확인하고, 마감 날에는 CFS 적입 계획을 짭니다. 해외 파트너와 영어 메일로 도착지 일정과 정산을 맞춥니다.',
+  fit:['숫자 감각(CBM)','해외 파트너와 소통','마감 관리'],
+  study:['물류관리사','국제무역사','무역영어'],
+  lec:'2일차 FCL · LCL에서 본 혼재가 바로 이 일입니다'},
+ wh:{n:'창고 · CFS 운영',e:'보관 · 적입 · 출고',one:'물건을 받아 보관하고, 컨테이너에 싣고 내리고, 내보내는 창고를 운영하는 사람',
+  dos:['입고 · 출고와 재고 관리','컨테이너 적입 · 적출 작업 계획','보세창고라면 반출입 신고 등 보세 관리'],
+  day:'아침에 입출고 예정을 보고 작업 인원과 지게차를 배치합니다. 컨테이너가 들어오면 적출을, 나가는 날에는 적입과 적입 서류를 챙깁니다.',
+  fit:['현장 지휘','공간 · 정리 감각','안전 의식'],
+  study:['물류관리사','보세사','지게차운전기능사'],
+  lec:'2일차 LCL에서 본 CFS가 이 일의 현장입니다'},
+ sh:{n:'화주 물류팀',e:'제조사 · 유통사',one:'우리 회사 물건의 수출입과 운송을 책임지고, 포워더와 운송사를 고르는 사람',
+  dos:['생산 · 영업 부서와 출고 일정 조율','포워더 · 운송사 견적 비교와 선정','물류비 관리와 개선, 수출입 서류 확인'],
+  day:'아침에 생산 계획과 출고 일정을 확인하고 포워더에 선적을 의뢰합니다. 오후에는 운임 견적을 비교하거나 물류비 보고서를 만듭니다.',
+  fit:['회사 안팎 조율','비용 감각','보고서 작성'],
+  study:['물류관리사','국제무역사','무역영어'],
+  lec:'포워딩 실습에서 카톡으로 의뢰한 한빛전자 담당자 자리입니다'}
+};
+const ORDER=['fw','co','sh','tr','ln','tm','wh','cs'];
+const QS=[
+ {q:'조별 과제를 하면 나는 주로',o:[['전체 일정을 짜고 누가 뭘 하는지 챙긴다',{fw:2,sh:1}],['교수님 · 다른 조와 연락을 맡는다',{tr:2,ln:1}],['자료와 형식을 꼼꼼히 검토한다',{co:2,cs:1}],['발표 장비와 자리를 직접 준비한다',{wh:2,tm:1}]]},
+ {q:'일하고 싶은 곳은',o:[['사무실 PC 앞에서 집중',{sh:2,cs:1}],['밖으로 다니며 사람을 만나는 곳',{tr:2,fw:1}],['배와 크레인이 보이는 부두',{tm:2}],['물건이 쌓이고 움직이는 창고',{wh:2,co:1}]]},
+ {q:'하루 종일 전화가 온다면',o:[['재밌다, 바로바로 해결하는 게 좋다',{tr:2,fw:1}],['필요하면 하지만 메일이 편하다',{ln:2,co:1}],['전화보다 눈앞의 일이 좋다',{wh:2,tm:1}],['조용히 집중하는 게 더 좋다',{cs:1,co:1}]]},
+ {q:'영어는',o:[['자신 있다, 매일 쓰고 싶다',{ln:2,co:1}],['메일 정도는 할 수 있다',{fw:2,sh:1}],['가능하면 덜 쓰고 싶다',{tr:1,tm:1,wh:1}],['영어보다 법 · 규정 공부가 낫다',{cs:2}]]},
+ {q:'갑자기 일이 꼬이면 나는',o:[['여러 곳에 연락해 대안을 찾는다',{fw:2,co:1}],['현장에 가서 직접 확인한다',{tm:1,wh:1,tr:1}],['규정과 서류를 찾아 정확한 답을 낸다',{cs:2}],['윗사람 · 다른 부서와 조율해 결정한다',{sh:2,ln:1}]]},
+ {q:'더 끌리는 일은',o:[['숫자 맞추기 · 견적 내기',{co:2,fw:1}],['법과 규정을 파고들기',{cs:2}],['작업 순서를 효율적으로 바꾸기',{tm:2,wh:1}],['거래처를 만들고 매출 키우기',{ln:2,tr:1}]]},
+ {q:'일하는 시간은',o:[['낮에 규칙적으로 일하고 싶다',{sh:2,cs:1}],['바쁠 땐 늦게까지도 괜찮다',{tr:2,fw:1}],['교대 근무도 괜찮다',{tm:2,wh:1}],['해외와 시차 맞춰 일하는 것도 재밌다',{co:2,ln:1}]]},
+ {q:'10년 뒤 나는',o:[['내 회사를 차린 사장님',{fw:2,tr:1}],['큰 회사의 전문가',{ln:2,sh:1}],['자격증을 가진 전문직',{cs:2}],['현장을 책임지는 관리자',{wh:2,tm:1}]]},
+ {q:'가장 재밌어 보이는 퍼즐은',o:[['작은 짐 여러 개로 컨테이너 하나 꽉 채우기',{co:2,wh:1}],['겹치는 일정 여러 개를 딱 맞추기',{fw:2,tr:1}],['회사 전체 물류비를 줄이는 방법 찾기',{sh:2}],['배 한 척의 작업 순서 짜기',{tm:2,ln:1}]]},
+ {q:'일하면서 가장 많이 만나고 싶은 사람은',o:[['우리 회사 다른 부서(생산 · 영업)',{sh:2}],['해외 파트너 회사',{ln:2,co:1}],['기사님 · 현장 작업자',{wh:1,tr:1,tm:1}],['세관 · 관공서 담당자',{cs:2}]]}
+];
+const KEY='jobfinder1';
+let st=JSON.parse(localStorage.getItem(KEY)||'null')||{i:-1,a:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const $=document.getElementById('app');
+function scores(){const s={};ORDER.forEach(j=>s[j]=0);st.a.forEach((k,i)=>{const w=QS[i].o[k][1];for(const j in w)s[j]+=w[j]});return s}
+function start(){
+ $.innerHTML=`<div class="hero"><small>동명대학교 항만물류시스템학과 · 현직자 특강</small><h1>나에게 맞는<br>물류 직무 찾기</h1><p>질문 10개에 답하면 어울리는 물류 직무와 그 일이 실제로 어떤지 알려 드립니다. 1분이면 끝납니다.</p></div>
+ <div class="card"><h3>이런 직무 중에서 찾아 드립니다</h3><div class="jobs">${ORDER.map(k=>`<div>${JOBS[k].n}<span>${JOBS[k].e}</span></div>`).join('')}</div>
+ <button class="btn pri" id="go">시작하기</button></div>
+ <p class="note">로그인 · 이름 없이 합니다. 재미로 보는 테스트이고, 정식 적성검사는 아닙니다.</p>`;
+ document.getElementById('go').onclick=()=>{st={i:0,a:[]};save();render()};
+}
+function question(){
+ const i=st.i,Q=QS[i];
+ $.innerHTML=`<div class="prog"><span>${i+1} / ${QS.length}</span><div class="bar"><i style="width:${(i)/QS.length*100}%"></i></div></div>
+ <div class="q">${Q.q}</div>${Q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o[0]}</button>`).join('')}
+ ${i>0?'<button class="back" id="bk">← 이전 질문</button>':''}`;
+ $.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.a[i]=+b.dataset.k;st.i=i+1;save();render()});
+ const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{st.i=i-1;st.a.length=i-1;save();render()};
+}
+function result(sel){
+ const s=scores(),mx=Math.max(...Object.values(s))||1,rank=ORDER.slice().sort((a,b)=>s[b]-s[a]),
+  tops=ORDER.filter(j=>s[j]===mx),k=sel||tops[0],J=JOBS[k],tie=tops.length>1,isTop=tops.includes(k);
+ const head=!isTop?`<small>다른 직무 살펴보기</small><h2>${J.n}</h2><p>${J.one}</p>`
+  :tie?`<small>공동 1위 · ${tops.length}개 직무의 점수가 같습니다</small><h2>${tops.map(j=>JOBS[j].n).join('<br>')}</h2><p>둘 다 잘 맞을 수 있다는 뜻입니다. 아래 버튼으로 하나씩 살펴보세요.</p>
+   <div class="chips tie" style="margin-top:14px">${tops.map(j=>`<button data-j="${j}" class="${j===k?'on':''}" style="${j===k?'background:#F28C28;border-color:#F28C28':'background:transparent;color:#fff;border-color:#475569'}">${JOBS[j].n}</button>`).join('')}</div>`
+  :`<small>나에게 어울리는 직무</small><h2>${J.n}</h2><p>${J.one}</p>`;
+ const sub=tie&&isTop?`<div class="card"><h3>${J.n}</h3><p class="day">${J.one}</p></div>`:'';
+ $.innerHTML=`<div class="res-top">${head}</div>${sub}
+ <div class="card"><h3>이런 일을 합니다</h3><ul>${J.dos.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><h3>하루는 이렇게</h3><p class="day">${J.day}</p></div>
+ <div class="card"><h3>잘 맞는 사람</h3><div class="tags">${J.fit.map(x=>`<span>${x}</span>`).join('')}</div>
+ <h3 style="margin-top:16px">도움 되는 공부 · 자격</h3><div class="tags">${J.study.map(x=>`<span>${x}</span>`).join('')}</div>
+ <p class="note" style="text-align:left;margin-top:14px">강의에서는 · ${J.lec}</p></div>
+ <div class="card"><h3>내 점수</h3>${rank.map(j=>`<div class="score${s[j]===mx?' top':''}"><span>${JOBS[j].n.split(' ·')[0]}</span><div class="b"><i style="width:${s[j]/mx*100}%"></i></div><em>${s[j]}</em></div>`).join('')}</div>
+ <div class="card"><h3>다른 직무도 보기</h3><div class="chips">${ORDER.map(j=>`<button data-j="${j}" class="${j===k?'on':''}">${JOBS[j].n}</button>`).join('')}</div></div>
+ <button class="btn sec" id="re">처음부터 다시 하기</button>`;
+ $.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{result(b.dataset.j);scrollTo(0,0)});
+ document.getElementById('re').onclick=()=>{st={i:-1,a:[]};save();render()};
+}
+function render(){scrollTo(0,0);if(st.i<0)start();else if(st.i<QS.length)question();else result()}
+render();
+</script>
+</body>
+</html>
