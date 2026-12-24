@@ -46,6 +46,19 @@ ul{margin:0;padding-left:20px;line-height:1.75;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--tx)}
 .chips button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.why{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px;line-height:1.5}
+.why span{display:block;color:var(--mute);font-size:12.5px;margin-bottom:2px}
+.tl{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.tl:first-of-type{border-top:0}.tl b{color:var(--or)}
+.two{display:grid;grid-template-columns:1fr;gap:14px}
+ul.g li::marker{color:#16A34A}ul.h li::marker{color:#DC2626}
+.gr{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;margin-top:10px;font-size:14.5px;line-height:1.5}
+.gr i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.gr b{display:block}.gr span{color:var(--mute)}
+.tags span.w{background:#E8EEF8;color:var(--navy)}
+.near{display:block;width:100%;text-align:left;background:var(--bg);border:0;border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;font-family:inherit;color:var(--tx)}
+.near em{font-style:normal;color:var(--or);font-weight:700;font-size:13px;margin-right:6px}.near b{font-size:15.5px}
+.near span{display:block;color:var(--mute);font-size:13.5px;margin-top:3px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -112,7 +125,17 @@ const QS=[
  {q:'일하는 시간은',o:[['낮에 규칙적으로 일하고 싶다',{sh:2,cs:1}],['바쁠 땐 늦게까지도 괜찮다',{tr:2,fw:1}],['교대 근무도 괜찮다',{tm:2,wh:1}],['해외와 시차 맞춰 일하는 것도 재밌다',{co:2,ln:1}]]},
  {q:'10년 뒤 나는',o:[['내 회사를 차린 사장님',{fw:2,tr:1}],['큰 회사의 전문가',{ln:2,sh:1}],['자격증을 가진 전문직',{cs:2}],['현장을 책임지는 관리자',{wh:2,tm:1}]]},
  {q:'가장 재밌어 보이는 퍼즐은',o:[['작은 짐 여러 개로 컨테이너 하나 꽉 채우기',{co:2,wh:1}],['겹치는 일정 여러 개를 딱 맞추기',{fw:2,tr:1}],['회사 전체 물류비를 줄이는 방법 찾기',{sh:2}],['배 한 척의 작업 순서 짜기',{tm:2,ln:1}]]},
- {q:'일하면서 가장 많이 만나고 싶은 사람은',o:[['우리 회사 다른 부서(생산 · 영업)',{sh:2}],['해외 파트너 회사',{ln:2,co:1}],['기사님 · 현장 작업자',{wh:1,tr:1,tm:1}],['세관 · 관공서 담당자',{cs:2}]]}
+ {q:'일하면서 가장 많이 만나고 싶은 사람은',o:[['우리 회사 다른 부서(생산 · 영업)',{sh:2}],['해외 파트너 회사',{ln:2,co:1}],['기사님 · 현장 작업자',{wh:1,tr:1,tm:1}],['세관 · 관공서 담당자',{cs:2}]]},
+ {q:'여행 갈 때 나는',o:[['항공권 · 숙소 · 일정을 내가 다 예약한다',{fw:2,co:1}],['친구들 의견을 모아서 정리한다',{sh:2,ln:1}],['짐을 빈틈없이 싸는 게 특기다',{wh:2,co:1}],['입국 규정 · 서류를 꼼꼼히 챙긴다',{cs:1,fw:1}]]},
+ {q:'알바를 한다면',o:[['손님이 많은 카페 · 매장 응대',{tr:2,ln:1}],['물건 정리 · 진열하는 일',{wh:1,co:1}],['사무 보조 · 서류 정리',{sh:2,cs:1}],['밤 시간 물류센터 · 공장',{tm:2,wh:1}]]},
+ {q:'숫자 중에 더 좋은 건',o:[['돈 · 금액 계산',{fw:1,sh:1,tr:1}],['크기 · 부피 계산',{co:2,wh:1}],['시간 · 날짜 계산',{fw:1,tm:1,ln:1}],['법 조항 · 코드 번호',{cs:2}]]},
+ {q:'팀에서 내 역할은',o:[['방향을 정하는 리더',{ln:2,sh:1}],['분위기 메이커 · 연락 담당',{tr:2}],['꼼꼼한 검토 담당',{cs:1,co:1}],['직접 손으로 만드는 사람',{tm:2,wh:1}]]},
+ {q:'새로운 사람을 만나는 건',o:[['아주 좋다, 매일 새로운 사람도 좋다',{tr:2,ln:1}],['좋지만 정해진 사람들이 편하다',{sh:1,co:1,fw:1}],['일로 만나는 정도면 된다',{cs:1,tm:1}],['사람보다 물건 · 장비가 편하다',{wh:1,tm:1}]]},
+ {q:'실수했을 때 더 신경 쓰이는 건',o:[['약속 시간을 못 지킨 것',{fw:1,tr:1}],['숫자가 틀린 것',{co:1,sh:1}],['규정을 어긴 것',{cs:1,sh:1}],['다칠 뻔한 것 · 안전',{wh:2,tm:1}]]},
+ {q:'관심 가는 뉴스는',o:[['환율 · 유가 · 운임이 오른다는 소식',{ln:2,co:1}],['수출 규제 · 관세가 바뀐다는 소식',{cs:2,sh:1}],['큰 배 · 새 항만이 생긴다는 소식',{tm:2,ln:1}],['해외 직구 배송이 빨라졌다는 소식',{fw:1,co:1,wh:1}]]},
+ {q:'바쁜 날 점심은',o:[['거래처랑 먹으며 이야기',{tr:2,ln:1}],['자리에서 빨리 먹고 일 마무리',{co:2,fw:1}],['정해진 시간에 동료들과',{sh:1,cs:1}],['현장 교대 시간에 맞춰서',{tm:1,wh:1}]]},
+ {q:'가장 듣고 싶은 칭찬은',o:[['네 덕분에 일정 맞췄다',{fw:2}],['네 덕분에 비용 아꼈다',{sh:2,co:1}],['네 덕분에 문제없이 통과했다',{cs:2}],['네 덕분에 현장이 빨라졌다',{tm:1,wh:1,tr:1}]]},
+ {q:'첫 월급을 받으면',o:[['선배 · 거래처에 밥을 산다',{tr:2}],['영어 · 자격증 공부에 쓴다',{ln:2,co:1}],['계획 세워 차곡차곡 저축',{sh:1,fw:1}],['운동 · 체력 관리에 쓴다',{tm:1,wh:1}]]}
 ];
 const KEY='jobfinder1';
 let st=JSON.parse(localStorage.getItem(KEY)||'null')||{i:-1,a:[]};
@@ -120,7 +143,7 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const $=document.getElementById('app');
 function scores(){const s={};ORDER.forEach(j=>s[j]=0);st.a.forEach((k,i)=>{const w=QS[i].o[k][1];for(const j in w)s[j]+=w[j]});return s}
 function start(){
- $.innerHTML=`<div class="hero"><small>동명대학교 항만물류시스템학과 · 현직자 특강</small><h1>나에게 맞는<br>물류 직무 찾기</h1><p>질문 10개에 답하면 어울리는 물류 직무와 그 일이 실제로 어떤지 알려 드립니다. 1분이면 끝납니다.</p></div>
+ $.innerHTML=`<div class="hero"><small>동명대학교 항만물류시스템학과 · 현직자 특강</small><h1>나에게 맞는<br>물류 직무 찾기</h1><p>질문 20개에 답하면 어울리는 물류 직무와 그 일이 실제로 어떤지 알려 드립니다. 2~3분이면 끝납니다.</p></div>
  <div class="card"><h3>이런 직무 중에서 찾아 드립니다</h3><div class="jobs">${ORDER.map(k=>`<div>${JOBS[k].n}<span>${JOBS[k].e}</span></div>`).join('')}</div>
  <button class="btn pri" id="go">시작하기</button></div>
  <p class="note">로그인 · 이름 없이 합니다. 재미로 보는 테스트이고, 정식 적성검사는 아닙니다.</p>`;
@@ -134,24 +157,84 @@ function question(){
  $.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.a[i]=+b.dataset.k;st.i=i+1;save();render()});
  const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{st.i=i-1;st.a.length=i-1;save();render()};
 }
+const DT={
+ fw:{tl:[['09:00','밤사이 온 해외 파트너 메일 확인, 오늘 출항 · 도착 건 점검'],['10:00','화주 의뢰 접수, 선사 운임 확인 후 견적 회신'],['13:00','부킹 확정, 운송사에 배차 오더'],['15:00','서류 마감 · 선적 서류 제출, B/L 확인'],['17:00','화물 위치 추적, 일정이 바뀐 건은 화주에게 먼저 안내']],
+  good:['한 건이 처음부터 끝까지 내 손으로 연결되는 성취감','전 세계 항구 · 회사와 일하며 시야가 넓어짐'],
+  hard:['배 지연처럼 내가 막을 수 없는 일도 화주에게 설명해야 함','마감이 몰리는 날은 늦게까지 일할 수 있음'],
+  grow:[['사원','수출입 서류 · 부킹 실무'],['대리 · 과장','거래처 담당, 운임 협상'],['팀장 이후','영업 총괄 · 해외 파트너 개발, 창업도 많은 분야']],
+  where:['중소 · 대형 포워딩 회사','대기업 계열 물류회사','외국계 포워더']},
+ co:{tl:[['09:00','이번 주 혼재 스케줄별 반입 예정 화물 확인'],['10:30','LCL 견적 회신 · CBM과 중량으로 계산'],['13:00','CFS에 들어온 화물 확인, 어느 컨테이너에 실을지 적입 계획'],['15:00','혼재 마감, 해외 파트너에 적입 내역 · 서류 전송'],['17:00','도착지 파트너와 정산, 다음 주 스케줄 공유']],
+  good:['퍼즐처럼 화물을 맞춰 컨테이너를 채우는 재미','작은 화주 여러 곳을 한 번에 돕는 일'],
+  hard:['화물 하나만 늦어도 컨테이너 전체 일정이 흔들림','작은 금액 정산이 많아 숫자 실수에 민감'],
+  grow:[['사원','LCL 견적 · 서류'],['대리 · 과장','항로 담당, 해외 파트너 관리'],['팀장 이후','혼재 노선 개설 · 운영 책임']],
+  where:['LCL 전문 콘솔사','포워딩 회사의 LCL 팀']},
+ sh:{tl:[['09:00','생산 · 영업 부서와 이번 주 출고 계획 회의'],['10:30','포워더에 선적 의뢰, 운송사 배차 확인'],['13:00','수출입 서류(인보이스 · 패킹리스트) 확인'],['15:00','물류업체 견적 비교, 물류비 분석'],['17:00','지연 건 내부 보고, 다음 달 물류 계획']],
+  good:['회사 물건이 세계로 나가는 과정을 처음부터 끝까지 봄','물류비를 줄이면 회사 성과로 바로 보임'],
+  hard:['회사 안(생산 · 영업)과 밖(포워더 · 운송사) 사이 조율이 많음','문제가 생기면 업체가 아니라 내가 회사에 설명해야 함'],
+  grow:[['사원','출고 · 서류 실무'],['대리 · 과장','물류업체 선정 · 계약, 비용 관리'],['팀장 이후','회사 전체 물류 · 공급망(SCM) 전략']],
+  where:['제조사(전자 · 자동차 · 화학 등)','유통 · 무역회사','대기업 물류 · SCM 부서']},
+ tr:{tl:[['07:30','오늘 배차표 확인, 기사님들과 첫 통화'],['09:00','오더 접수 · 컨테이너 번호, 반입지, 마감 확인'],['11:00','거래처 방문 · 신규 영업, 안전운임 기준 견적'],['14:00','터미널 반출 지연 · 공장 대기 같은 현장 문제 처리'],['17:00','내일 배차 계획, 운임 정산']],
+  good:['거래처를 늘리는 만큼 성과가 눈에 보임','현장 문제를 바로 해결하는 순발력이 늘어남'],
+  hard:['아침 일찍부터 전화가 많음','날씨 · 터미널 혼잡 같은 변수에 계속 대응해야 함'],
+  grow:[['사원','오더 접수 · 배차 보조'],['대리 · 과장','거래처 담당 영업, 배차 관리'],['팀장 이후','지사 · 영업 총괄']],
+  where:['컨테이너 운송사','종합물류회사의 육상운송 부문']},
+ ln:{tl:[['09:00','항로별 예약 현황 · 남은 자리 확인'],['10:00','포워더 · 화주에 운임 안내, 부킹 확정'],['13:00','본사 · 해외 지사와 운임 · 자리 배분 회의(영어)'],['15:00','스케줄 변경 공지, 마감 안내'],['17:00','수입 화물 도착 통지, D/O 문의 응대']],
+  good:['큰 배와 전 세계 항로를 다루는 스케일','영어를 매일 쓰며 해외 동료와 일함'],
+  hard:['운임이 시장에 따라 크게 바뀌어 빠른 판단이 필요','스케줄이 바뀌면 많은 고객에게 한꺼번에 안내해야 함'],
+  grow:[['사원','CS · 부킹 관리'],['대리 · 과장','영업 담당, 항로 운임 관리'],['팀장 이후','항로 · 지역 총괄, 회사에 따라 해외 근무 기회']],
+  where:['국적 선사','외국계 선사 한국 지사','선사 대리점']},
+ tm:{tl:[['08:00','오늘 들어오는 배와 작업 물량 확인'],['09:00','선석 · 크레인 · 인원 배치 계획'],['11:00','야드 컨테이너 배치 조정, 반출입 차량 흐름 확인'],['14:00','본선 작업 관리 · 작업 순서, 장비 문제 대응'],['18:00','교대 인수인계, 다음 배 작업 준비']],
+  good:['거대한 배와 크레인이 움직이는 현장을 지휘','작업 순서를 바꿔 시간을 줄이면 결과가 바로 보임'],
+  hard:['부두는 밤에도 돌아가 교대 · 야간 근무가 있을 수 있음','날씨와 안전에 늘 신경 써야 함'],
+  grow:[['사원','야드 · 게이트 운영'],['대리 · 과장','본선 작업 계획, 선석 계획'],['팀장 이후','터미널 운영 총괄']],
+  where:['컨테이너 터미널 운영사','항만 하역회사']},
+ wh:{tl:[['08:00','오늘 입고 · 출고 · 적입 예정 확인, 인원과 지게차 배치'],['10:00','들어온 컨테이너 적출, 수량 · 파손 검사'],['13:00','재고 위치 정리, 출고 화물 준비'],['15:00','나가는 컨테이너 적입, 적입 내역 작성'],['17:00','보세 반출입 신고 확인, 내일 작업 계획']],
+  good:['눈에 보이는 물건을 직접 다루는 현장','정리 방식을 바꾸면 작업이 빨라지는 게 바로 보임'],
+  hard:['몸을 쓰는 현장이라 안전 관리가 최우선','입출고가 몰리는 날은 작업이 길어질 수 있음'],
+  grow:[['사원','입출고 · 재고 관리'],['대리 · 과장','센터 작업 계획, 인력 관리'],['팀장 이후','물류센터 · CFS 운영 책임']],
+  where:['보세창고 · CFS','3PL 물류센터','유통 · 온라인쇼핑 물류센터']},
+ cs:{tl:[['09:00','새로 들어온 신고 의뢰 · 서류 확인'],['10:00','품목분류(HS 코드) 검토, 수입요건 확인'],['13:00','수출입 신고서 작성 · 전송'],['15:00','세관의 서류 요청 · 검사 대응'],['17:00','수리된 건 필증 발송, 화주 문의 답변']],
+  good:['법과 규정을 아는 만큼 전문성이 쌓임','자격을 갖추면 전문직으로 오래 일할 수 있음'],
+  hard:['작은 서류 실수도 세금 · 벌칙 문제로 이어질 수 있어 늘 꼼꼼해야 함','법과 고시가 자주 바뀌어 계속 공부해야 함'],
+  grow:[['사원','신고서 작성 보조, 서류 검토'],['경력이 쌓이면','품목분류 · 수입요건 전문'],['관세사 자격 취득 후','관세사로 사무소 운영 · 기업 자문']],
+  where:['관세법인 · 관세사 사무소','포워더 · 기업의 통관팀']}
+};
+function ranking(){
+ const s=scores(),p={},last={};
+ ORDER.forEach(j=>{p[j]=0;last[j]=[]});
+ st.a.forEach((k,i)=>{const w=QS[i].o[k][1];ORDER.forEach(j=>{const v=w[j]||0;if(v>=2)p[j]++;last[j].unshift(v)})});
+ const r=ORDER.slice().sort((a,b)=>{
+  if(s[b]!==s[a])return s[b]-s[a];
+  if(p[b]!==p[a])return p[b]-p[a];
+  for(let i=0;i<last[a].length;i++)if(last[b][i]!==last[a][i])return last[b][i]-last[a][i];
+  return 0});
+ return {s,r};
+}
+function why(k){
+ const out=[];st.a.forEach((c,i)=>{const w=QS[i].o[c][1];if((w[k]||0)>=2)out.push([QS[i].q,QS[i].o[c][0]])});
+ return out.slice(-4);
+}
 function result(sel){
- const s=scores(),mx=Math.max(...Object.values(s))||1,rank=ORDER.slice().sort((a,b)=>s[b]-s[a]),
-  tops=ORDER.filter(j=>s[j]===mx),k=sel||tops[0],J=JOBS[k],tie=tops.length>1,isTop=tops.includes(k);
- const head=!isTop?`<small>다른 직무 살펴보기</small><h2>${J.n}</h2><p>${J.one}</p>`
-  :tie?`<small>공동 1위 · ${tops.length}개 직무의 점수가 같습니다</small><h2>${tops.map(j=>JOBS[j].n).join('<br>')}</h2><p>둘 다 잘 맞을 수 있다는 뜻입니다. 아래 버튼으로 하나씩 살펴보세요.</p>
-   <div class="chips tie" style="margin-top:14px">${tops.map(j=>`<button data-j="${j}" class="${j===k?'on':''}" style="${j===k?'background:#F28C28;border-color:#F28C28':'background:transparent;color:#fff;border-color:#475569'}">${JOBS[j].n}</button>`).join('')}</div>`
-  :`<small>나에게 어울리는 직무</small><h2>${J.n}</h2><p>${J.one}</p>`;
- const sub=tie&&isTop?`<div class="card"><h3>${J.n}</h3><p class="day">${J.one}</p></div>`:'';
- $.innerHTML=`<div class="res-top">${head}</div>${sub}
+ const {s,r}=ranking(),top=r[0],k=sel||top,J=JOBS[k],D=DT[k],mx=s[top]||1,isTop=k===top,W=why(k);
+ const near=r.slice(1,3);
+ $.innerHTML=`<div class="res-top"><small>${isTop?'나에게 가장 어울리는 직무':'다른 직무 살펴보기'}</small><h2>${J.n}</h2><p>${J.one}</p></div>
+ ${W.length?`<div class="card"><h3>${isTop?'이 직무가 나온 이유':'내 답 중 이 직무와 맞는 것'}</h3>${W.map(x=>`<div class="why"><span>${x[0]}</span>${x[1]}</div>`).join('')}</div>`:''}
  <div class="card"><h3>이런 일을 합니다</h3><ul>${J.dos.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><h3>하루는 이렇게</h3><p class="day">${J.day}</p></div>
- <div class="card"><h3>잘 맞는 사람</h3><div class="tags">${J.fit.map(x=>`<span>${x}</span>`).join('')}</div>
+ <div class="card"><h3>하루 일과 (예시)</h3>${D.tl.map(x=>`<div class="tl"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+ <div class="card"><div class="two"><div><h3>좋은 점</h3><ul class="g">${D.good.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>힘든 점</h3><ul class="h">${D.hard.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
+ <div class="card"><h3>이렇게 성장합니다</h3>${D.grow.map((x,i)=>`<div class="gr"><i>${i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>
+ <div class="card"><h3>이런 곳에서 일합니다</h3><div class="tags">${D.where.map(x=>`<span class="w">${x}</span>`).join('')}</div>
+ <h3 style="margin-top:16px">잘 맞는 사람</h3><div class="tags">${J.fit.map(x=>`<span>${x}</span>`).join('')}</div>
  <h3 style="margin-top:16px">도움 되는 공부 · 자격</h3><div class="tags">${J.study.map(x=>`<span>${x}</span>`).join('')}</div>
  <p class="note" style="text-align:left;margin-top:14px">강의에서는 · ${J.lec}</p></div>
- <div class="card"><h3>내 점수</h3>${rank.map(j=>`<div class="score${s[j]===mx?' top':''}"><span>${JOBS[j].n.split(' ·')[0]}</span><div class="b"><i style="width:${s[j]/mx*100}%"></i></div><em>${s[j]}</em></div>`).join('')}</div>
+ ${isTop?`<div class="card"><h3>이 직무도 잘 맞아요</h3>${near.map((j,i)=>`<button class="near" data-j="${j}"><em>${i+2}위</em><b>${JOBS[j].n}</b><span>${JOBS[j].one}</span></button>`).join('')}</div>`:''}
+ <div class="card"><h3>내 점수</h3>${r.map((j,i)=>`<div class="score${i===0?' top':''}"><span>${JOBS[j].n.split(' ·')[0]}</span><div class="b"><i style="width:${s[j]/mx*100}%"></i></div><em>${s[j]}</em></div>`).join('')}
+ <p class="note" style="text-align:left;margin-top:10px">점수가 같으면 더 많이 고른 '딱 맞는 답'(2점 답) 수, 그다음 최근 질문의 답으로 순위를 정합니다.</p></div>
  <div class="card"><h3>다른 직무도 보기</h3><div class="chips">${ORDER.map(j=>`<button data-j="${j}" class="${j===k?'on':''}">${JOBS[j].n}</button>`).join('')}</div></div>
+ ${isTop?'':`<button class="btn sec" id="mine">내 결과(${JOBS[top].n})로 돌아가기</button>`}
  <button class="btn sec" id="re">처음부터 다시 하기</button>`;
- $.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{result(b.dataset.j);scrollTo(0,0)});
+ $.querySelectorAll('.chips button,.near').forEach(b=>b.onclick=()=>{result(b.dataset.j);scrollTo(0,0)});
+ const m=document.getElementById('mine');if(m)m.onclick=()=>{result();scrollTo(0,0)};
  document.getElementById('re').onclick=()=>{st={i:-1,a:[]};save();render()};
 }
 function render(){scrollTo(0,0);if(st.i<0)start();else if(st.i<QS.length)question();else result()}
